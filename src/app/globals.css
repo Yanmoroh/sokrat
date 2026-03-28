@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #6C5CE7;
+  --color-primary-light: #A29BFE;
+  --color-primary-dark: #4A3DB0;
+  --color-success: #00B894;
+  --color-success-light: #55EFC4;
+  --color-error: #E17055;
+  --color-error-light: #FAB1A0;
+  --color-warning: #FDCB6E;
+  --color-surface: #1E1E2E;
+  --color-surface-light: #2A2A3E;
+  --color-surface-lighter: #363650;
+  --color-text: #F5F5F7;
+  --color-text-muted: #A0A0B8;
+  --color-accent: #74B9FF;
+  --color-accent-2: #FD79A8;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-lighter);
+  border-radius: 3px;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px rgba(108, 92, 231, 0.3);
+}
+.glow-success {
+  box-shadow: 0 0 20px rgba(0, 184, 148, 0.3);
+}
+.glow-error {
+  box-shadow: 0 0 20px rgba(225, 112, 85, 0.3);
+}
+
+/* Interactive input fields in tasks */
+.task-input {
+  background: var(--color-surface-lighter);
+  border: 2px solid var(--color-surface-lighter);
+  border-radius: 8px;
+  padding: 6px 12px;
+  color: var(--color-text);
+  font-size: inherit;
+  transition: all 0.2s ease;
+  outline: none;
+  min-width: 80px;
+  text-align: center;
+}
+.task-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(108, 92, 231, 0.3);
+}
+.task-input.correct {
+  border-color: var(--color-success);
+  background: rgba(0, 184, 148, 0.1);
+}
+.task-input.incorrect {
+  border-color: var(--color-error);
+  background: rgba(225, 112, 85, 0.1);
+}
+
+/* Draggable items */
+.draggable-item {
+  background: var(--color-surface-lighter);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 10px 16px;
+  cursor: grab;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.draggable-item:hover {
+  border-color: var(--color-primary-light);
+  transform: translateY(-2px);
+}
+.draggable-item.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+/* Drop zones */
+.drop-zone {
+  border: 2px dashed var(--color-surface-lighter);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 50px;
+  transition: all 0.2s ease;
+}
+.drop-zone.over {
+  border-color: var(--color-primary);
+  background: rgba(108, 92, 231, 0.1);
+}
+.drop-zone.filled {
+  border-style: solid;
+  border-color: var(--color-primary-light);
+}
+
+/* Pulse animation for hints */
+@keyframes pulse-hint {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(108, 92, 231, 0); }
+}
+.pulse-hint {
+  animation: pulse-hint 2s infinite;
+}
